@@ -6,8 +6,9 @@ def fetch(keyword, need):
     try:
         start = time.time()
         output = requests.get(
-        f"https://services.nvd.nist.gov/rest/json/cves/2.0"
-        f"?keywordSearch={keyword}&resultsPerPage={need}"
+            "https://services.nvd.nist.gov/rest/json/cves/2.0",
+            params={"keywordSearch": keyword, "resultsPerPage": need},
+            timeout=15,
         )
         output.raise_for_status()
         print("Request took", round(time.time() - start, 2), "sec")
