@@ -199,7 +199,13 @@ def parse_ghsa(item: dict[str, Any]) -> AdvisoryEntry:
             packages.append(label)
 
     cvss = item.get("cvss") or {}
-    score: float | str = cvss.get("score") if cvss.get("score") is not None else "N/A"
+    raw_score = cvss.get("score")
+    if isinstance(raw_score, (float, int)):
+        score: float | str = float(raw_score)
+    elif isinstance(raw_score, str):
+        score = raw_score
+    else:
+        score = "N/A"
     cwes = [c["cwe_id"] for c in (item.get("cwes") or []) if c.get("cwe_id")]
     refs = [r for r in (item.get("references") or []) if isinstance(r, str)]
     aliases = [item["cve_id"]] if item.get("cve_id") else []
