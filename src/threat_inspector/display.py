@@ -57,7 +57,10 @@ def format_cve_card(entry: CVEEntry, use_color: bool = False) -> str:
     rows = [
         line,
         f"CVE ID                  : {title}",
-        f"CVSS Score              : {entry.cvss.score} (v{entry.cvss.version}, {entry.cvss.metric_type})",
+        (
+            f"CVSS Score              : {entry.cvss.score} "
+            f"(v{entry.cvss.version}, {entry.cvss.metric_type})"
+        ),
         f"Attack Vector           : {entry.cvss.attvec}",
         f"Severity                : {svrty}",
         f"Exploitability Score    : {entry.cvss.explscore}",
@@ -96,7 +99,10 @@ def display_cve(entry: CVEEntry, use_color: bool = False) -> None:
 
 
 def format_cve_table(entries: Sequence[CVEEntry], use_color: bool = False) -> str:
-    header = f"{'CVE ID':<16} {'SCORE':<6} {'SEVERITY':<9} {'EPSS':<8} {'KEV':<4} {'PUBLISHED':<11} DESCRIPTION"
+    header = (
+        f"{'CVE ID':<16} {'SCORE':<6} {'SEVERITY':<9} {'EPSS':<8} "
+        f"{'KEV':<4} {'PUBLISHED':<11} DESCRIPTION"
+    )
     lines = [_colorize(header, BOLD, use_color), "-" * 105]
     for e in entries:
         score = str(e.cvss.score)
@@ -258,7 +264,8 @@ def _cves_to_markdown(entries: Sequence[CVEEntry]) -> str:
         kev = "YES" if e.kev else "No"
         cwes = ", ".join(e.cwes) if e.cwes else "-"
         lines.append(
-            f"| {e.cve_id} | {e.cvss.score} | {e.cvss.svrty} | {epss} | {kev} | {e.published} | {cwes} |"
+            f"| {e.cve_id} | {e.cvss.score} | {e.cvss.svrty} | "
+            f"{epss} | {kev} | {e.published} | {cwes} |"
         )
     return "\n".join(lines)
 
@@ -272,7 +279,8 @@ def _advisories_to_markdown(entries: Sequence[AdvisoryEntry]) -> str:
         aliases = ", ".join(e.aliases) if e.aliases else "-"
         summary = " ".join(e.summary.split()).replace("|", "\\|")
         lines.append(
-            f"| {e.advisory_id} | {e.source} | {e.severity} | {e.published} | {aliases} | {summary} |"
+            f"| {e.advisory_id} | {e.source} | {e.severity} | "
+            f"{e.published} | {aliases} | {summary} |"
         )
     return "\n".join(lines)
 

@@ -94,10 +94,18 @@ def _add_output_args(parser: argparse.ArgumentParser) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="threat-inspector",
-        description="Search and triage CVEs across NVD 2.0, EPSS, CISA KEV, OSV, and GitHub Advisories.",
+        description=(
+            "Search and triage CVEs across NVD 2.0, EPSS, CISA KEV, "
+            "OSV, and GitHub Advisories."
+        ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    parser.add_argument("--no-color", action="store_true", default=False, help="disable ANSI colors")
+    parser.add_argument(
+        "--no-color",
+        action="store_true",
+        default=False,
+        help="disable ANSI colors",
+    )
     parser.add_argument("--no-cache", action="store_true", help="bypass local SQLite cache")
     parser.add_argument(
         "--cache-ttl",
