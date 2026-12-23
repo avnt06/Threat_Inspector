@@ -1,22 +1,106 @@
 # Threat Inspector
 
-Threat Inspector is a Python-based command-line vulnerability intelligence tool powered by the National Vulnerability Database (NVD) REST API.
+Threat Inspector is an installable Python CLI tool for searching and triaging vulnerabilities across multiple threat intelligence feeds:
 
-It allows users to search and inspect Common Vulnerabilities and Exposures (CVEs) directly from the terminal, providing information such as CVSS scores, severity levels, descriptions, publication dates, and reference links.
+- **NVD API 2.0** (CVSS v4.0 / v3.1 / v3.0 / v2 with `Primary` preference, CWEs, CPEs, pagination)
+- **FIRST EPSS** (exploitation probability and percentile)
+- **CISA KEV** (actively exploited vulnerabilities catalog)
+- **OSV API v1** (package and vulnerability lookups)
+- **GitHub Advisory Database** (REST API lookup and filtering)
+
+---
+
+## Screenshot
+
+<p align="center">
+  <img src="screenshot.png" alt="Threat Inspector Output" width="900">
+</p>
 
 ---
 
 ## Features
 
-* Search CVEs by keyword
-* Retrieve vulnerability information from the NVD API
-* Display CVSS scores and severity levels
-* View publication and modification dates
-* Display vulnerability descriptions and references
-* Input validation
-* Exception handling for API requests
-* Graceful handling of empty search results
-* Modular project structure
+- Scriptable CLI (`search`, `cve`, `package`, `ghsa`, `cache clear`) plus interactive fallback when run with no arguments
+- Multi-source enrichment (EPSS, CISA KEV, OSV, GHSA)
+- Output formats: `card`, `table`, `json`, `csv`, and `markdown` (stdout or `-o` file)
+- Automatic retries with exponential backoff for HTTP `429` and `5xx` responses
+- Local SQLite response cache with TTL (default 1h for queries, 24h for CISA KEV)
+- Optional API keys via environment variables (`NVD_API_KEY`, `GITHUB_TOKEN`)
+- Unit test suite using saved JSON fixtures and mocked HTTP responses
+- GitHub Actions CI (`ruff`, `mypy`, `pytest`) and `Dockerfile`
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/avnt06/Threat_Inspector.git
+cd Threat_Inspector
+pip install -e .
+```
+
+For development tools (`pytest`, `ruff`, `mypy`):
+
+```bash
+pip install -e ".[dev]"
+```
+
+Optional environment variables for higher rate limits:
+
+```bash
+export NVD_API_KEY="your-nvd-key"
+export GITHUB_TOKEN="your-github-token"
+```
+
+---
+
+## Usage
+
+Search NVD by keyword:
+
+```bash
+threat-inspector search openssh -n 5 --severity HIGH -f table
+threat-inspector search log4j --since 2024-01-01 --kev-only -f json -o report.json
+```
+
+Inspect a single CVE with EPSS, CISA KEV, OSV, and GHSA enrichment:
+
+```bash
+threat-inspector cve CVE-2024-6387
+```
+
+Query OSV and GitHub Advisories for a package:
+
+```bash
+threat-inspector package requests -e PyPI --ver 2.30.0
+threat-inspector package lodash -e npm --source osv -f markdown
+```
+
+Search or fetch GitHub Security Advisories directly:
+
+```bash
+threat-inspector ghsa GHSA-j8r2-6x86-q33q
+threat-inspector ghsa -e pip --severity critical -n 10 -f table
+```
+
+Clear the local SQLite cache:
+
+```bash
+threat-inspector cache clear
+```
+
+Run interactively (classic prompt):
+
+```bash
+threat-inspector
+```
+
+### Docker
+
+```bash
+docker build -t threat-inspector .
+docker run --rm -e NVD_API_KEY="$NVD_API_KEY" threat-inspector cve CVE-2024-6387
+```
 
 ---
 
@@ -24,132 +108,55 @@ It allows users to search and inspect Common Vulnerabilities and Exposures (CVEs
 
 ```text
 Threat_Inspector/
-│
-├── api.py
-├── banner.py
-├── display.py
-├── main.py
-├── utils.py
+├── .github/workflows/ci.yml
+├── Dockerfile
+├── pyproject.toml
 ├── requirements.txt
-├── README.md
-└── screenshots/
+├── src/threat_inspector/
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── api.py          # NVD, EPSS, KEV, OSV, GHSA clients + retry/backoff
+│   ├── banner.py
+│   ├── cache.py        # SQLite TTL cache
+│   ├── cli.py          # argparse CLI + interactive fallback
+│   ├── display.py      # card, table, json, csv, markdown renderers
+│   ├── models.py       # CVEEntry, CVSSMetric, EPSSInfo, KEVInfo, AdvisoryEntry
+│   └── utils.py        # CVSS/CWE/CPE/OSV/GHSA parsers
+└── tests/
+    ├── fixtures/
+    ├── test_api.py
+    ├── test_cache.py
+    ├── test_cli.py
+    ├── test_display.py
+    └── test_utils.py
 ```
 
 ---
-## Screenshots
 
-<p align="center">
-  <img src="screenshot.png" alt="Threat Inspector Output" width="900">
-</p>
-
-## Installation
-
-Clone the repository:
+## Running Checks
 
 ```bash
-git clone https://github.com/avnt06/Threat_Inspector.git
-cd Threat_Inspector
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-Install dependencies:
+With dev dependencies installed:
 
 ```bash
-pip install -r requirements.txt
+ruff check src tests
+mypy src
+pytest -v
 ```
-
----
-
-## Requirements
-
-* Python 3.10+
-* requests
-
----
-
-## Usage
-
-Run:
-
-```bash
-python main.py
-```
-
-Example:
-
-```text
-Enter keyword: openssh
-How many results: 3
-```
-
-Example output:
-
-```text
-==================================================
-CVE ID       : CVE-2024-6387
-CVSS Score   : 8.1
-Severity     : High
-Published    : 2024-07-01
-Last Modified: 2024-07-02
-
-Description:
-Remote code execution vulnerability in OpenSSH...
-
-References:
-https://...
-
-==================================================
-```
-
----
-
-## Error Handling
-
-Threat Inspector currently handles:
-
-* Connection errors
-* Request timeouts
-* HTTP errors
-* Invalid JSON responses
-* Invalid user input
-* Empty search results
-
----
-
-## Technologies Used
-
-* Python
-* Requests
-* REST APIs
-* National Vulnerability Database (NVD)
-
----
-
-## Future Improvements
-
-* Search by CVE ID
-* JSON export
-* Logging support
-* Command-line arguments with argparse
-* Colored terminal output
-* Configuration files
-* Packaging as an installable CLI tool
 
 ---
 
 ## Disclaimer
 
-Threat Inspector is intended for educational and informational purposes. Vulnerability information is retrieved directly from the National Vulnerability Database (NVD). Users should verify findings before relying on them in production environments.
-
----
+Threat Inspector is intended for educational and authorized security research purposes. Always verify findings against official vendor advisories before making production decisions.
 
 ## Author
 
-**Avneet Singh**
-
-Cybersecurity Student | Python Enthusiast | Linux User
-
----
+**Avneet Singh** — [datrax.io](https://github.com/avnt06)
 
 ## License
 
-This project is licensed under the MIT License.
+MIT License

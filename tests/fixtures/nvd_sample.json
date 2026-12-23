@@ -1,0 +1,163 @@
+{
+  "totalResults": 5,
+  "resultsPerPage": 5,
+  "startIndex": 0,
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2024-6387",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2024-07-01T14:15:00.000",
+        "lastModified": "2024-07-02T10:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [
+          {"lang": "es", "value": "Descripcion en espanol."},
+          {"lang": "en", "value": "Signal handler race condition in OpenSSH server."}
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "cna@example.com",
+              "type": "Secondary",
+              "cvssData": {
+                "version": "3.1",
+                "attackVector": "LOCAL",
+                "baseScore": 5.0,
+                "baseSeverity": "MEDIUM",
+                "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L"
+              },
+              "exploitabilityScore": 1.0,
+              "impactScore": 3.4
+            },
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "attackVector": "NETWORK",
+                "baseScore": 8.1,
+                "baseSeverity": "HIGH",
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+              },
+              "exploitabilityScore": 2.2,
+              "impactScore": 5.9
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "description": [
+              {"lang": "en", "value": "CWE-362"}
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {"url": "https://example.com/openssh"}
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2025-0001",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2025-01-10T09:00:00.000",
+        "lastModified": "2025-01-11T09:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [
+          {"lang": "en", "value": "CVSS v4.0 test vulnerability."}
+        ],
+        "metrics": {
+          "cvssMetricV40": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "4.0",
+                "attackVector": "NETWORK",
+                "baseScore": 9.3,
+                "baseSeverity": "CRITICAL",
+                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+              }
+            }
+          ]
+        },
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2019-0001",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2019-03-04T00:00:00.000",
+        "lastModified": "2019-03-05T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [
+          {"lang": "en", "value": "CVSS v3.0 test vulnerability."}
+        ],
+        "metrics": {
+          "cvssMetricV30": [
+            {
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.0",
+                "attackVector": "ADJACENT_NETWORK",
+                "baseScore": 6.5,
+                "baseSeverity": "MEDIUM"
+              },
+              "exploitabilityScore": 2.8,
+              "impactScore": 3.6
+            }
+          ]
+        },
+        "references": [{"url": "https://example.com/v30"}]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2010-0001",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2010-05-06T00:00:00.000",
+        "lastModified": "2010-05-07T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [
+          {"lang": "en", "value": "CVSS v2 test vulnerability."}
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "type": "Primary",
+              "cvssData": {
+                "version": "2.0",
+                "accessVector": "NETWORK",
+                "baseScore": 7.5
+              },
+              "baseSeverity": "HIGH",
+              "exploitabilityScore": 10.0,
+              "impactScore": 6.4
+            }
+          ]
+        },
+        "references": [{"url": "https://example.com/v2"}]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-9999",
+        "descriptions": [],
+        "metrics": {"cvssMetricV31": []},
+        "references": []
+      }
+    }
+  ]
+}
